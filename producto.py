@@ -9,11 +9,36 @@ class Producto():
         self.precio = precio
         self.stock = stock
 
+    def __str__(self):
+        return f'{self.nombre} | S/{self.precio} | Stock: {self.stock}'
 
-    def valor_total(self):
-        return self.stock * self.precio
+    def agregar_stock(self, cantidad):
+        if cantidad <=0:
+            raise ValueError('La cantidad debe ser positiva y diferente de 0')
+        self.stock += cantidad
+
+    def vender(self, cantidad):
+
+        if self.stock == 0:
+            raise ValueError('No hay stock')
+        elif cantidad <= 0:
+            raise ValueError('La cantidad debe ser positiva')
+        elif cantidad > self.stock:
+            raise ValueError('Stock insuficiente')
+        self.stock -= cantidad
 
 
 if __name__ == "__main__":
-    producto_prueba = Producto('Escritorio', 1500, 20)
-    print(producto_prueba.valor_total())
+    mesa = Producto("Mesa", 250, 10)
+    mesa.agregar_stock(5)
+    print(mesa.stock)  
+    print(mesa)  # 15
+
+    silla = Producto("Silla", 120, 10)
+    silla.vender(3)
+    print(silla)
+    silla.agregar_stock(5)
+    print(silla)
+    silla.vender(12)
+    print(silla)
+    silla.vender(5)
