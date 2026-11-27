@@ -13,7 +13,7 @@ class Producto():
     def valor_total(self):
         return self.stock * self.precio
 
-print(__name__)
+
 if __name__ == "__main__":
     producto_prueba = Producto('Escritorio', 1500, 20)
     print(producto_prueba.valor_total())
