@@ -24,10 +24,18 @@ class Producto():
             raise ValueError('Stock insuficiente')
         self.stock -= cantidad
 
+    def to_dict(self):
+        return {"nombre": self.nombre, "precio": self.precio, "stock": self.stock}
 
+    def valor_tota(self):
+        return self.stock * self.precio
 
 if __name__ == "__main__":
     mesa = Producto("Mesa", 250, 10)
     mesa.agregar_stock(5)
     print(mesa.stock)  
     print(mesa)
+    print(mesa.to_dict())
+    print(mesa.valor_tota())
+
+    
