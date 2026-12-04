@@ -1,6 +1,8 @@
 
 class Producto():
     def __init__(self, nombre, precio, stock):
+        if nombre.strip() == "":
+            raise ValueError('Nombre inválido')
         if precio <= 0:
             raise ValueError('Precio inválido')
         if stock < 0:
@@ -27,7 +29,7 @@ class Producto():
     def to_dict(self):
         return {"nombre": self.nombre, "precio": self.precio, "stock": self.stock}
 
-    def valor_tota(self):
+    def valor_total(self):
         return self.stock * self.precio
 
 if __name__ == "__main__":
@@ -36,6 +38,5 @@ if __name__ == "__main__":
     print(mesa.stock)  
     print(mesa)
     print(mesa.to_dict())
-    print(mesa.valor_tota())
+    print(mesa.valor_total())
 
-    
